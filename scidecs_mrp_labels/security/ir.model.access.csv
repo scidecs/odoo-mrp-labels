@@ -1,2 +1,6 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_mrp_label_usage_settings,mrp.label.usage.settings,model_mrp_label_usage_settings,base.group_system,1,1,1,1
+access_mrp_label_template_user,mrp.label.template user,model_mrp_label_template,stock.group_stock_user,1,0,0,0
+access_mrp_label_template_manager,mrp.label.template manager,model_mrp_label_template,stock.group_stock_manager,1,1,1,1
+access_mrp_label_print_user,mrp.label.print user,model_mrp_label_print,stock.group_stock_user,1,1,1,1
+access_mrp_label_print_line_user,mrp.label.print.line user,model_mrp_label_print_line,stock.group_stock_user,1,1,1,1

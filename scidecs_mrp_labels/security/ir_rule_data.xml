@@ -1,3 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<odoo>
+<odoo noupdate="1">
+    <record id="rule_mrp_label_template_company" model="ir.rule">
+        <field name="name">Label size: own companies</field>
+        <field name="model_id" ref="model_mrp_label_template"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_mrp_label_print_company" model="ir.rule">
+        <field name="name">Label printing: own companies</field>
+        <field name="model_id" ref="model_mrp_label_print"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_mrp_label_print_line_company" model="ir.rule">
+        <field name="name">Label printing lines: own companies</field>
+        <field name="model_id" ref="model_mrp_label_print_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
 </odoo>

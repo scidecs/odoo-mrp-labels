@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_product_template_form_label" model="ir.ui.view">
+        <field name="name">product.template.form.mrp.label</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='inventory']" position="after">
+                <page string="MRP Label" name="mrp_label" invisible="type in ('service', 'combo')">
+                    <group>
+                        <group string="Package" name="label_package">
+                            <field name="label_mrp" invisible="product_variant_count &gt; 1"/>
+                            <field name="label_net_qty" invisible="product_variant_count &gt; 1"/>
+                            <field name="label_net_unit" invisible="product_variant_count &gt; 1"/>
+                            <div name="label_variant_note" colspan="2" class="text-muted" invisible="product_variant_count &lt; 2">
+                                MRP and net quantity are set per variant, in Labels &gt; Products.
+                            </div>
+                            <field name="label_generic_name" placeholder="e.g. Peanuts"/>
+                            <field name="label_needs_expiry"/>
+                        </group>
+                        <group string="Names on the Label" name="label_makers">
+                            <field name="label_manufacturer_id"/>
+                            <field name="label_packer_id"/>
+                            <field name="label_importer_id"/>
+                            <field name="label_origin_id"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_product_product_form_label" model="ir.ui.view">
+        <field name="name">product.product.form.mrp.label</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_normal_form_view"/>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='label_mrp']" position="attributes"><attribute name="invisible">0</attribute></xpath>
+            <xpath expr="//field[@name='label_net_qty']" position="attributes"><attribute name="invisible">0</attribute></xpath>
+            <xpath expr="//field[@name='label_net_unit']" position="attributes"><attribute name="invisible">0</attribute></xpath>
+            <xpath expr="//div[@name='label_variant_note']" position="attributes"><attribute name="invisible">1</attribute></xpath>
+        </field>
+    </record>
+
+    <record id="view_mrp_label_product_list" model="ir.ui.view">
+        <field name="name">product.product.list.mrp.label</field>
+        <field name="model">product.product</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list string="Products to Label" editable="top" multi_edit="1" create="0" delete="0">
+                <header>
+                    <button name="action_print_mrp_labels" string="Print MRP Labels" type="object" class="btn-primary"/>
+                </header>
+                <field name="display_name" string="Product" readonly="1"/>
+                <field name="barcode"/>
+                <field name="label_mrp"/>
+                <field name="label_net_qty"/>
+                <field name="label_net_unit" string="Unit"/>
+                <field name="lst_price" string="Sales Price" readonly="1" optional="hide"/>
+                <field name="label_generic_name" optional="hide" readonly="1"/>
+                <field name="label_missing" optional="show"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mrp_label_product_search" model="ir.ui.view">
+        <field name="name">product.product.search.mrp.label</field>
+        <field name="model">product.product</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', '|', ('name', 'ilike', self), ('default_code', 'ilike', self), ('barcode', '=', self)]"/>
+                <field name="categ_id" operator="child_of"/>
+                <filter string="Without MRP" name="no_mrp" domain="[('label_mrp', '=', 0)]"/>
+                <filter string="Without Barcode" name="no_barcode" domain="[('barcode', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mrp_label_products" model="ir.actions.act_window">
+        <field name="name">Products to Label</field>
+        <field name="res_model">product.product</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_mrp_label_product_list"/>
+        <field name="search_view_id" ref="view_mrp_label_product_search"/>
+        <field name="domain">[('type', 'not in', ['service', 'combo'])]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No products to label yet</p>
+            <p>Create your goods in Inventory &gt; Products. They appear here, where you enter the MRP and net quantity,
+                tick the products and choose Print MRP Labels.</p>
+            <p>You can already look at the ready-made sizes in Label Sizes and print a test page.</p>
+        </field>
+    </record>
+
+    <record id="action_product_template_mrp_labels" model="ir.actions.server">
+        <field name="name">MRP Labels</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="binding_model_id" ref="product.model_product_template"/>
+        <field name="binding_type">report</field>
+        <field name="state">code</field>
+        <field name="code">
+if records:
+    action = records.action_print_mrp_labels()
+        </field>
+    </record>
+
+    <record id="action_product_product_mrp_labels" model="ir.actions.server">
+        <field name="name">MRP Labels</field>
+        <field name="model_id" ref="product.model_product_product"/>
+        <field name="binding_model_id" ref="product.model_product_product"/>
+        <field name="binding_type">report</field>
+        <field name="state">code</field>
+        <field name="code">
+if records:
+    action = records.action_print_mrp_labels()
+        </field>
+    </record>
+</odoo>

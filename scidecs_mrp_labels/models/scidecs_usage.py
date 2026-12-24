@@ -156,7 +156,11 @@ class ScidecsUsage(models.AbstractModel):
     @api.model
     def _stats(self):
         """Record counts for this app. Never names, amounts or other business data."""
-        return {}
+        return {
+            "label_sizes": self._count("mrp.label.template"),
+            "products_with_mrp": self._count("product.product", [("label_mrp", ">", 0)]),
+            "lots_with_mrp": self._count("stock.lot", [("label_mrp", ">", 0)]),
+        }
 
     # ------------------------------------------------------------------ payload
     @api.model

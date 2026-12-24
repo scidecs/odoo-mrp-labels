@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <menuitem id="menu_scidecs_mrp_labels_root" name="Labels" sequence="90"
-              web_icon="scidecs_mrp_labels,static/description/icon.png"/>
+              web_icon="scidecs_mrp_labels,static/description/icon.png" groups="stock.group_stock_user,base.group_system"/>
+    <menuitem id="menu_mrp_label_products" name="Products" parent="menu_scidecs_mrp_labels_root"
+              action="action_mrp_label_products" sequence="10" groups="stock.group_stock_user"/>
+    <menuitem id="menu_mrp_label_lots" name="Batches" parent="menu_scidecs_mrp_labels_root"
+              action="action_mrp_label_lots" sequence="20" groups="stock.group_stock_user"/>
+    <menuitem id="menu_mrp_label_print" name="Print Labels" parent="menu_scidecs_mrp_labels_root"
+              action="action_mrp_label_print" sequence="30" groups="stock.group_stock_user"/>
+    <menuitem id="menu_mrp_label_templates" name="Label Sizes" parent="menu_scidecs_mrp_labels_root"
+              action="action_mrp_label_template" sequence="40" groups="stock.group_stock_user"/>
 </odoo>

@@ -23,3 +23,27 @@ def sql_constraints(namespace, *specs):
 
 def has_field(env, model, field):
     return field in env[model]._fields
+
+
+def is_counted(env, uom):
+    """True when the unit of measure counts pieces (units, dozens...), so that quantity means labels."""
+    if not uom:
+        return False
+    if "category_id" in uom._fields:  # Odoo 18
+        return uom.category_id == env.ref("uom.product_uom_categ_unit", raise_if_not_found=False)
+    unit = env.ref("uom.product_uom_unit", raise_if_not_found=False)
+    return bool(unit) and uom._has_common_reference(unit)
+
+
+def check_read(records):
+    """Raise ``AccessError`` unless the user may read ``records`` (rights and record rules)."""
+    if hasattr(records, "check_access"):
+        records.check_access("read")
+    else:  # Odoo 17
+        records.check_access_rights("read")
+        records.check_access_rule("read")
+
+
+def stocked_product():
+    """Values of a stocked product: ``is_storable`` does not exist on Odoo 17."""
+    return {"type": "product"} if ODOO_MAJOR < 18 else {"type": "consu", "is_storable": True}
