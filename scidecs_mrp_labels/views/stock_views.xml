@@ -33,7 +33,7 @@
                 <field name="name" string="Batch" readonly="1"/>
                 <field name="product_id" readonly="1"/>
                 <field name="label_mrp"/>
-                <field name="label_mfg_date"/>
+                <field name="label_mfg_date" string="Manufactured"/>
                 <field name="label_pack_date" optional="show"/>
                 <field name="label_expiry_date"/>
                 <field name="company_id" groups="base.group_multi_company" optional="hide" readonly="1"/>

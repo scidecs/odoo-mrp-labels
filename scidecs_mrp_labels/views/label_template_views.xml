@@ -105,8 +105,8 @@
                 <field name="sequence" widget="handle"/>
                 <field name="name"/>
                 <field name="paper"/>
-                <field name="label_width"/>
-                <field name="label_height"/>
+                <field name="label_width" string="Width (mm)"/>
+                <field name="label_height" string="Height (mm)"/>
                 <field name="barcode_type"/>
                 <field name="own_role"/>
                 <field name="company_id" groups="base.group_multi_company" optional="show"/>

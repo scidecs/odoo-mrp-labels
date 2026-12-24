@@ -160,21 +160,26 @@ class Label:
         self.shapes.append(("rect", x, y, w, h))
 
 
+CELL_GAP = " " * 4  # between items that share a line
+
+
 def _measure(blocks, size, width):
     """[(block, [lines], height)] for a font size. ``cells`` blocks share lines when they fit side by side."""
     result = []
     for block in blocks:
         points = size * block.get("scale", 1.0)
         if block.get("cells"):
-            lines, current = [], ""
-            for cell in block["cells"]:
-                candidate = "%s   %s" % (current, cell) if current else cell
-                if current and text_width(candidate, points, block.get("bold")) > width:
-                    lines += wrap(current, points, width, block.get("bold"))
-                    current = cell
+            rows = []
+            for cell in filter(None, block["cells"]):
+                candidate = rows and CELL_GAP.join((rows[-1], cell))
+                if rows and text_width(candidate, points, block.get("bold")) <= width:
+                    rows[-1] = candidate
                 else:
-                    current = candidate
-            lines += wrap(current, points, width, block.get("bold"))
+                    rows.append(cell)
+            lines = []
+            for row in rows:
+                fits = text_width(row, points, block.get("bold")) <= width
+                lines += [row] if fits else wrap(row, points, width, block.get("bold"))
         else:
             lines = wrap(block["text"], points, width, block.get("bold"))
         # Room above and below the net quantity, at least the height of its numerals.
@@ -268,7 +273,8 @@ def to_svg(label, max_px=460):
             out.append(Markup(
                 '<text x="%.2f" y="%.2f" font-size="%.2f" font-weight="%s" textLength="%.2f" '
                 'lengthAdjust="spacingAndGlyphs" font-family="Roboto, Arial, sans-serif" fill="#000">%s</text>')
-                % (x * k, y * k, size * PT * k, "700" if bold else "400", text_width(text, size, bold) * k, escape(text)))
+                % (x * k, y * k, size * PT * k, "700" if bold else "400", text_width(text, size, bold) * k,
+                   escape(text.replace("  ", "\u00a0\u00a0"))))  # HTML would join the spaces between two items
         else:
             out.append(Markup('<rect x="1" y="1" width="%.1f" height="%.1f" fill="none" stroke="#000" stroke-width="2"/>')
                        % (label.width * k - 2, label.height * k - 2))

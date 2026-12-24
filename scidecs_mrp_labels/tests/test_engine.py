@@ -109,6 +109,14 @@ class TestLabelEngine(TransactionCase):
         self.assertTrue(engine.unprintable("मूंगफली"))
         self.assertNotIn("म", engine.clean("म 200 g"))
 
+    def test_items_on_one_line_stay_apart(self):
+        cells = [{"name": "d", "cells": ["Batch: B1", "Mfd: 12/2026"]}]
+        label = engine.layout(100, 75, 1.5, cells)
+        self.assertEqual([shape[5] for shape in label.shapes], ["Batch: B1    Mfd: 12/2026"])
+        self.assertIn("B1" + "\u00a0" * 4 + "Mfd", engine.to_svg(label))
+        narrow = engine.layout(16, 75, 1.5, cells)
+        self.assertEqual([shape[5] for shape in narrow.shapes], ["Batch: B1", "Mfd: 12/2026"])
+
     def test_svg_is_escaped(self):
         label = engine.layout(50, 25, 1, [{"name": "n", "text": "<script>alert(1)</script> & co"}], None)
         svg = str(engine.to_svg(label))
