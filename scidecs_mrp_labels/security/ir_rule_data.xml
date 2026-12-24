@@ -6,13 +6,13 @@
         <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
     </record>
     <record id="rule_mrp_label_print_company" model="ir.rule">
-        <field name="name">Label printing: own companies</field>
+        <field name="name">Label printing: own print screens</field>
         <field name="model_id" ref="model_mrp_label_print"/>
-        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="domain_force">[('company_id', 'in', company_ids), ('create_uid', '=', user.id)]</field>
     </record>
     <record id="rule_mrp_label_print_line_company" model="ir.rule">
-        <field name="name">Label printing lines: own companies</field>
+        <field name="name">Label printing lines: own print screens</field>
         <field name="model_id" ref="model_mrp_label_print_line"/>
-        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="domain_force">[('company_id', 'in', company_ids), ('create_uid', '=', user.id)]</field>
     </record>
 </odoo>

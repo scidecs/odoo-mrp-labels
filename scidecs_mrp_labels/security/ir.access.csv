@@ -5,5 +5,5 @@ access_mrp_label_template_manager,mrp.label.template manager,mrp.label.template,
 access_mrp_label_print_user,mrp.label.print user,mrp.label.print,stock.group_stock_user,crud,
 access_mrp_label_print_line_user,mrp.label.print.line user,mrp.label.print.line,stock.group_stock_user,crud,
 rule_mrp_label_template_company,Label size: own companies,mrp.label.template,,crud,"[('company_id', 'in', company_ids + [False])]"
-rule_mrp_label_print_company,Label printing: own companies,mrp.label.print,,crud,"[('company_id', 'in', company_ids)]"
-rule_mrp_label_print_line_company,Label printing lines: own companies,mrp.label.print.line,,crud,"[('company_id', 'in', company_ids)]"
+rule_mrp_label_print_company,Label printing: own print screens,mrp.label.print,,crud,"[('company_id', 'in', company_ids), ('create_uid', '=', user.id)]"
+rule_mrp_label_print_line_company,Label printing lines: own print screens,mrp.label.print.line,,crud,"[('company_id', 'in', company_ids), ('create_uid', '=', user.id)]"

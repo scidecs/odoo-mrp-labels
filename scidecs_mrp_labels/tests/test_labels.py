@@ -2,8 +2,11 @@
 import io
 from datetime import date
 
+from psycopg2 import IntegrityError
+
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import Form, HttpCase, TransactionCase, new_test_user, tagged
+from odoo.tools import mute_logger
 from odoo.tools.pdf import PdfFileReader
 
 from ..models import compat
@@ -184,7 +187,7 @@ class TestLabels(LabelCase, TransactionCase):
         self.assertIn("Small", self._text(self._facts(small)))
 
     def test_negative_values_refused(self):
-        with self.assertRaises(Exception), self.env.cr.savepoint():
+        with self.assertRaises(IntegrityError), mute_logger("odoo.sql_db"), self.env.cr.savepoint():
             self.product.label_mrp = -1
             self.env.flush_all()
 
@@ -268,7 +271,8 @@ class TestLabels(LabelCase, TransactionCase):
         moves = []
         for product, quantity in ((self.product, sum(q for _n, q in lots)), (self.plain, demand)):
             values = {"product_id": product.id, "product_uom_qty": quantity, uom: product.uom_id.id,
-                      "location_id": supplier.id, "location_dest_id": warehouse.lot_stock_id.id}
+                      "location_id": supplier.id, "location_dest_id": warehouse.lot_stock_id.id,
+                      "company_id": company.id}
             if "name" in self.env["stock.move"]._fields:
                 values["name"] = product.name
             moves.append((0, 0, values))

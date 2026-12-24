@@ -8,7 +8,6 @@ from odoo.exceptions import UserError, ValidationError
 
 from ..tools import label_engine as engine
 from ..tools import rules
-from . import compat
 
 MAX_LABELS = 5000
 
@@ -112,12 +111,6 @@ class MrpLabelTemplate(models.Model):
         help="Choose one of your products, or leave empty for an example.")
     preview = fields.Html(compute="_compute_preview", sanitize=False)
     preview_notes = fields.Html(compute="_compute_preview", sanitize=False)
-
-    compat.sql_constraints(
-        locals(),
-        ("label_size_positive", "CHECK(label_width >= 10 AND label_height >= 8)",
-         "A label is at least 10 mm wide and 8 mm high."),
-    )
 
     @api.constrains("label_width", "label_height", "columns", "rows", "page_width", "page_height", "margin_left",
                     "margin_top", "gap_h", "gap_v", "padding", "font_size", "min_font_size", "barcode_height", "paper")

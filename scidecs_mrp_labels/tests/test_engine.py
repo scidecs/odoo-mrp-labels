@@ -56,6 +56,7 @@ class TestLabelEngine(TransactionCase):
         self.assertEqual(pick("auto", "8901234567890"), ("EAN13", "8901234567890"))
         self.assertEqual(pick("auto", "8901234567891")[0], "Code128", "Wrong check digit")
         self.assertEqual(pick("auto", "036000291452"), ("EAN13", "0036000291452"), "UPC-A")
+        self.assertEqual(pick("auto", "0036000291452")[0], "EAN13", "A leading 0 is valid")
         self.assertEqual(pick("auto", "96385074")[0], "EAN8")
         self.assertEqual(pick("ean13", "ABC")[0], "Code128")
         self.assertEqual(pick("code128", "8901234567890")[0], "Code128")
@@ -68,7 +69,9 @@ class TestLabelEngine(TransactionCase):
     def test_bars_are_whole_printer_dots(self):
         code = {"kind": "auto", "value": "8901234567890", "height": 9, "human": True}
         label = engine.layout(50, 25, 1.5, [], code, dpi=203)
-        self.assertAlmostEqual(label.module * 203 / 25.4 % 1, 0, places=5)
+        dots = label.module * 203 / 25.4
+        self.assertAlmostEqual(dots, round(dots), places=5)
+        self.assertGreaterEqual(round(dots), 1)
         self.assertIsNone(label.barcode_error)
 
     def test_everything_stays_inside_the_label(self):

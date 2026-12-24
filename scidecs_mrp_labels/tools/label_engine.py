@@ -15,7 +15,6 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
-from odoo.tools.barcode import check_barcode_encoding
 from odoo.tools.misc import file_path
 
 REGULAR, BOLD = "ScidecsLabel", "ScidecsLabel-Bold"
@@ -76,6 +75,14 @@ def wrap(text, size, width, bold=False):
 
 
 # ---------------------------------------------------------------- barcodes
+def _valid_ean(value, length):
+    """True for ``length`` digits that end in the right check digit. Odoo's own check refuses a leading 0."""
+    if len(value) != length or not (value.isascii() and value.isdigit()):
+        return False
+    total = sum(int(digit) * (3 if index % 2 else 1) for index, digit in enumerate(reversed(value)))
+    return total % 10 == 0
+
+
 def pick_symbology(kind, value):
     """(symbology, value) for the template's barcode type; EAN only with a valid check digit."""
     value = (value or "").strip()
@@ -84,11 +91,11 @@ def pick_symbology(kind, value):
     if kind == "qr":
         return "QR", value
     if kind in ("auto", "ean13"):
-        if len(value) == 12 and value.isdigit() and check_barcode_encoding("0" + value, "ean13"):
+        if _valid_ean(value, 12):
             return "EAN13", "0" + value  # UPC-A is an EAN-13 that starts with 0
-        if len(value) == 13 and value.isdigit() and check_barcode_encoding(value, "ean13"):
+        if _valid_ean(value, 13):
             return "EAN13", value
-        if len(value) == 8 and value.isdigit() and check_barcode_encoding(value, "ean8"):
+        if _valid_ean(value, 8):
             return "EAN8", value
     return "Code128", value
 
