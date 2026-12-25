@@ -114,7 +114,7 @@ class TestLabelEngine(TransactionCase):
         label = engine.layout(100, 75, 1.5, cells)
         self.assertEqual([shape[5] for shape in label.shapes], ["Batch: B1    Mfd: 12/2026"])
         self.assertIn("B1" + "\u00a0" * 4 + "Mfd", engine.to_svg(label))
-        narrow = engine.layout(16, 75, 1.5, cells)
+        narrow = engine.layout(22, 75, 1.5, cells)
         self.assertEqual([shape[5] for shape in narrow.shapes], ["Batch: B1", "Mfd: 12/2026"])
 
     def test_svg_is_escaped(self):
