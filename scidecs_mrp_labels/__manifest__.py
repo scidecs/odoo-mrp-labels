@@ -9,7 +9,7 @@ Print product labels with MRP, unit sale price, batch, dates, barcode and packer
 From products, batches and transfers, on label rolls or A4 sheets. Missing declarations are shown before you print.
 Free, for Odoo 17, 18, 19 and 20, Community and Enterprise.
 """,
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.0.1",
     "category": "Inventory/Inventory",
     "author": "Scidecs",
     "maintainer": "Scidecs",
