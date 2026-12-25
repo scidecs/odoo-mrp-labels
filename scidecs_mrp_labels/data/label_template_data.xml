@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- noupdate: sizes you change stay changed after an upgrade -->
+<odoo noupdate="1">
+    <record id="label_roll_100x75" model="mrp.label.template">
+        <field name="name">Full label, roll 100 x 75 mm</field>
+        <field name="sequence">10</field>
+        <field name="paper">roll</field>
+        <field name="label_width">100</field>
+        <field name="label_height">75</field>
+        <field name="padding">2.5</field>
+        <field name="font_size">9</field>
+        <field name="barcode_height">15</field>
+    </record>
+    <record id="label_roll_75x50" model="mrp.label.template">
+        <field name="name">Full label, roll 75 x 50 mm</field>
+        <field name="sequence">20</field>
+        <field name="paper">roll</field>
+        <field name="label_width">75</field>
+        <field name="label_height">50</field>
+        <field name="padding">2</field>
+        <field name="font_size">7.5</field>
+        <field name="barcode_height">10</field>
+    </record>
+    <record id="label_roll_100x50_qr" model="mrp.label.template">
+        <field name="name">Full label with QR code, roll 100 x 50 mm</field>
+        <field name="sequence">30</field>
+        <field name="paper">roll</field>
+        <field name="label_width">100</field>
+        <field name="label_height">50</field>
+        <field name="padding">2</field>
+        <field name="font_size">8</field>
+        <field name="barcode_type">qr</field>
+        <field name="barcode_height">25</field>
+    </record>
+    <record id="label_roll_50x25" model="mrp.label.template">
+        <field name="name">Price and barcode, roll 50 x 25 mm</field>
+        <field name="sequence">40</field>
+        <field name="paper">roll</field>
+        <field name="label_width">50</field>
+        <field name="label_height">25</field>
+        <field name="padding">1.5</field>
+        <field name="font_size">7</field>
+        <field name="barcode_height">9</field>
+        <field name="show_generic" eval="False"/>
+        <field name="show_usp" eval="False"/>
+        <field name="show_net_qty" eval="False"/>
+        <field name="show_mfg_date" eval="False"/>
+        <field name="show_expiry" eval="False"/>
+        <field name="show_maker" eval="False"/>
+        <field name="show_origin" eval="False"/>
+        <field name="show_care" eval="False"/>
+        <field name="show_batch" eval="False"/>
+    </record>
+    <record id="label_roll_38x25_2" model="mrp.label.template">
+        <field name="name">Price and barcode, roll 38 x 25 mm, 2 across</field>
+        <field name="sequence">50</field>
+        <field name="paper">roll</field>
+        <field name="label_width">38</field>
+        <field name="label_height">25</field>
+        <field name="columns">2</field>
+        <field name="gap_h">2</field>
+        <field name="padding">1.25</field>
+        <field name="font_size">6.5</field>
+        <field name="barcode_height">9</field>
+        <field name="show_generic" eval="False"/>
+        <field name="show_usp" eval="False"/>
+        <field name="show_net_qty" eval="False"/>
+        <field name="show_mfg_date" eval="False"/>
+        <field name="show_expiry" eval="False"/>
+        <field name="show_maker" eval="False"/>
+        <field name="show_origin" eval="False"/>
+        <field name="show_care" eval="False"/>
+        <field name="show_batch" eval="False"/>
+    </record>
+    <record id="label_roll_50x25_lot" model="mrp.label.template">
+        <field name="name">Batch and dates, roll 50 x 25 mm</field>
+        <field name="sequence">60</field>
+        <field name="paper">roll</field>
+        <field name="label_width">50</field>
+        <field name="label_height">25</field>
+        <field name="padding">1.5</field>
+        <field name="font_size">7</field>
+        <field name="barcode_height">9</field>
+        <field name="barcode_source">lot</field>
+        <field name="barcode_type">code128</field>
+        <field name="show_generic" eval="False"/>
+        <field name="show_mrp" eval="False"/>
+        <field name="show_usp" eval="False"/>
+        <field name="show_net_qty" eval="False"/>
+        <field name="show_maker" eval="False"/>
+        <field name="show_origin" eval="False"/>
+        <field name="show_care" eval="False"/>
+    </record>
+    <record id="label_a4_14" model="mrp.label.template">
+        <field name="name">Full label, A4 sheet of 14 (99.1 x 38.1 mm)</field>
+        <field name="sequence">70</field>
+        <field name="paper">sheet</field>
+        <field name="label_width">99.1</field>
+        <field name="label_height">38.1</field>
+        <field name="columns">2</field>
+        <field name="rows">7</field>
+        <field name="margin_left">4.65</field>
+        <field name="margin_top">15.15</field>
+        <field name="gap_h">2.5</field>
+        <field name="padding">2</field>
+        <field name="font_size">7</field>
+        <field name="barcode_type">qr</field>
+        <field name="barcode_height">20</field>
+        <field name="printer_dpi">0</field>
+    </record>
+    <record id="label_a4_24" model="mrp.label.template">
+        <field name="name">Price and barcode, A4 sheet of 24 (64 x 34 mm)</field>
+        <field name="sequence">80</field>
+        <field name="paper">sheet</field>
+        <field name="label_width">64</field>
+        <field name="label_height">34</field>
+        <field name="columns">3</field>
+        <field name="rows">8</field>
+        <field name="margin_left">9</field>
+        <field name="margin_top">12.5</field>
+        <field name="padding">2.5</field>
+        <field name="font_size">8</field>
+        <field name="barcode_height">11</field>
+        <field name="show_generic" eval="False"/>
+        <field name="show_usp" eval="False"/>
+        <field name="show_net_qty" eval="False"/>
+        <field name="show_mfg_date" eval="False"/>
+        <field name="show_expiry" eval="False"/>
+        <field name="show_maker" eval="False"/>
+        <field name="show_origin" eval="False"/>
+        <field name="show_care" eval="False"/>
+        <field name="show_batch" eval="False"/>
+        <field name="printer_dpi">0</field>
+    </record>
+    <record id="label_a4_40" model="mrp.label.template">
+        <field name="name">Price and barcode, A4 sheet of 40 (48.5 x 25.4 mm)</field>
+        <field name="sequence">90</field>
+        <field name="paper">sheet</field>
+        <field name="label_width">48.5</field>
+        <field name="label_height">25.4</field>
+        <field name="columns">4</field>
+        <field name="rows">10</field>
+        <field name="margin_left">8</field>
+        <field name="margin_top">21.5</field>
+        <field name="padding">2</field>
+        <field name="font_size">7</field>
+        <field name="barcode_height">9</field>
+        <field name="show_generic" eval="False"/>
+        <field name="show_usp" eval="False"/>
+        <field name="show_net_qty" eval="False"/>
+        <field name="show_mfg_date" eval="False"/>
+        <field name="show_expiry" eval="False"/>
+        <field name="show_maker" eval="False"/>
+        <field name="show_origin" eval="False"/>
+        <field name="show_care" eval="False"/>
+        <field name="show_batch" eval="False"/>
+        <field name="printer_dpi">0</field>
+    </record>
+    <record id="label_a4_65" model="mrp.label.template">
+        <field name="name">Price and barcode, A4 sheet of 65 (38.1 x 21.2 mm)</field>
+        <field name="sequence">100</field>
+        <field name="paper">sheet</field>
+        <field name="label_width">38.1</field>
+        <field name="label_height">21.2</field>
+        <field name="columns">5</field>
+        <field name="rows">13</field>
+        <field name="margin_left">4.75</field>
+        <field name="margin_top">10.7</field>
+        <field name="gap_h">2.5</field>
+        <field name="padding">1.25</field>
+        <field name="font_size">6</field>
+        <field name="barcode_height">8</field>
+        <field name="show_generic" eval="False"/>
+        <field name="show_usp" eval="False"/>
+        <field name="show_net_qty" eval="False"/>
+        <field name="show_mfg_date" eval="False"/>
+        <field name="show_expiry" eval="False"/>
+        <field name="show_maker" eval="False"/>
+        <field name="show_origin" eval="False"/>
+        <field name="show_care" eval="False"/>
+        <field name="show_batch" eval="False"/>
+        <field name="printer_dpi">0</field>
+    </record>
+</odoo>
