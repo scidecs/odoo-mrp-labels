@@ -17,7 +17,7 @@
                     </div>
                     <group>
                         <group string="Preview">
-                            <field name="preview_product_id"/>
+                            <field name="preview_product_id" placeholder="Example product"/>
                             <field name="preview" nolabel="1" colspan="2"/>
                             <field name="preview_notes" nolabel="1" colspan="2"/>
                         </group>
@@ -32,11 +32,11 @@
                             <field name="show_mfg_date"/>
                             <field name="show_pack_date"/>
                             <field name="show_expiry"/>
-                            <field name="show_maker"/>
+                            <field name="show_maker" string="Names and Addresses"/>
                             <field name="show_origin"/>
                             <field name="show_care"/>
                             <field name="show_reference"/>
-                            <field name="extra_text"/>
+                            <field name="extra_text" placeholder="e.g. Store in a cool, dry place"/>
                         </group>
                     </group>
                     <notebook>
@@ -68,26 +68,26 @@
                                     <field name="barcode_type"/>
                                     <field name="barcode_source" invisible="barcode_type == 'none'"/>
                                     <field name="barcode_height" invisible="barcode_type == 'none'"/>
-                                    <field name="show_barcode_text" invisible="barcode_type in ('none', 'qr')"/>
+                                    <field name="show_barcode_text" string="Print the Number" invisible="barcode_type in ('none', 'qr')"/>
                                 </group>
                                 <group string="Text">
                                     <field name="font_size"/>
-                                    <field name="min_font_size"/>
-                                    <field name="date_format"/>
-                                    <field name="panel_area"/>
+                                    <field name="min_font_size" string="Smallest Size (pt)"/>
+                                    <field name="date_format" string="Date Format"/>
+                                    <field name="panel_area" string="Package Front"/>
                                 </group>
                             </group>
                         </page>
                         <page string="Company Details" name="company">
                             <group>
-                                <group>
+                                <group string="Name and Address">
                                     <field name="own_role"/>
                                     <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
                                 </group>
                                 <group string="Consumer Care">
-                                    <field name="care_name" placeholder="Company name"/>
-                                    <field name="care_phone" placeholder="Company phone"/>
-                                    <field name="care_email" placeholder="Company email"/>
+                                    <field name="care_name" string="Name" placeholder="Company name"/>
+                                    <field name="care_phone" string="Phone" placeholder="Company phone"/>
+                                    <field name="care_email" string="Email" placeholder="Company email"/>
                                 </group>
                             </group>
                         </page>
@@ -105,10 +105,10 @@
                 <field name="sequence" widget="handle"/>
                 <field name="name"/>
                 <field name="paper"/>
-                <field name="label_width" string="Width (mm)"/>
-                <field name="label_height" string="Height (mm)"/>
+                <field name="label_width" string="Width (mm)" options="{'hide_trailing_zeros': True}"/>
+                <field name="label_height" string="Height (mm)" options="{'hide_trailing_zeros': True}"/>
                 <field name="barcode_type"/>
-                <field name="own_role"/>
+                <field name="own_role" string="Company Role"/>
                 <field name="company_id" groups="base.group_multi_company" optional="show"/>
             </tree>
         </field>
