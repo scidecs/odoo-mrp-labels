@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mrp_label_print_form" model="ir.ui.view">
+        <field name="name">mrp.label.print.form</field>
+        <field name="model">mrp.label.print</field>
+        <field name="arch" type="xml">
+            <form string="Print MRP Labels">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="template_id" options="{'no_create': True}"/>
+                            <field name="start_position" invisible="paper != 'sheet'"/>
+                            <field name="total"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="paper" invisible="1"/>
+                            <div colspan="2" invisible="not notes">
+                                <div class="overflow-auto" style="max-height: 230px;">
+                                    <field name="notes" nolabel="1"/>
+                                </div>
+                                <p class="text-muted small mt-2 mb-0">
+                                    These checks help you fill the label in. They do not certify that a package complies with
+                                    the Legal Metrology (Packaged Commodities) Rules. You can print with warnings.
+                                </p>
+                            </div>
+                        </group>
+                        <group>
+                            <field name="preview" nolabel="1" colspan="2"/>
+                        </group>
+                    </group>
+                    <field name="line_ids" nolabel="1">
+                        <list editable="bottom">
+                            <field name="product_id"/>
+                            <field name="lot_id" optional="hide" options="{'no_create': True}"/>
+                            <field name="batch"/>
+                            <field name="mrp"/>
+                            <field name="mfg_date"/>
+                            <field name="pack_date" optional="hide"/>
+                            <field name="expiry_date"/>
+                            <field name="quantity" sum="Labels"/>
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="company_id" column_invisible="1"/>
+                        </list>
+                    </field>
+                </sheet>
+                <footer>
+                    <button name="action_print" string="Print" type="object" class="btn-primary" data-hotkey="q"/>
+                    <button string="Close" special="cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mrp_label_print" model="ir.actions.act_window">
+        <field name="name">Print MRP Labels</field>
+        <field name="res_model">mrp.label.print</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

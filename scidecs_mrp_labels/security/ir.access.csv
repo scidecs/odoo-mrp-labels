@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_mrp_label_usage_settings,mrp.label.usage.settings,mrp.label.usage.settings,base.group_system,crud,
+access_mrp_label_template_user,mrp.label.template user,mrp.label.template,stock.group_stock_user,r,
+access_mrp_label_template_manager,mrp.label.template manager,mrp.label.template,stock.group_stock_manager,crud,
+access_mrp_label_print_user,mrp.label.print user,mrp.label.print,stock.group_stock_user,crud,
+access_mrp_label_print_line_user,mrp.label.print.line user,mrp.label.print.line,stock.group_stock_user,crud,
+rule_mrp_label_template_company,Label size: own companies,mrp.label.template,,crud,"[('company_id', 'in', company_ids + [False])]"
+rule_mrp_label_print_company,Label printing: own print screens,mrp.label.print,,crud,"[('company_id', 'in', company_ids), ('create_uid', '=', user.id)]"
+rule_mrp_label_print_line_company,Label printing lines: own print screens,mrp.label.print.line,,crud,"[('company_id', 'in', company_ids), ('create_uid', '=', user.id)]"
