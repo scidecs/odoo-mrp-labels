@@ -10,19 +10,19 @@
                     <group>
                         <group string="Package" name="label_package">
                             <field name="label_mrp" invisible="product_variant_count &gt; 1"/>
-                            <field name="label_net_qty" invisible="product_variant_count &gt; 1"/>
-                            <field name="label_net_unit" invisible="product_variant_count &gt; 1"/>
+                            <field name="label_net_qty" options="{'hide_trailing_zeros': True}" invisible="product_variant_count &gt; 1"/>
+                            <field name="label_net_unit" string="Unit" invisible="product_variant_count &gt; 1"/>
                             <div name="label_variant_note" colspan="2" class="text-muted" invisible="product_variant_count &lt; 2">
                                 MRP and net quantity are set per variant, in Labels &gt; Products.
                             </div>
                             <field name="label_generic_name" placeholder="e.g. Peanuts"/>
-                            <field name="label_needs_expiry"/>
+                            <field name="label_needs_expiry" string="Needs Best Before"/>
                         </group>
                         <group string="Names on the Label" name="label_makers">
-                            <field name="label_manufacturer_id"/>
-                            <field name="label_packer_id"/>
-                            <field name="label_importer_id"/>
-                            <field name="label_origin_id"/>
+                            <field name="label_manufacturer_id" string="Manufacturer"/>
+                            <field name="label_packer_id" string="Packer"/>
+                            <field name="label_importer_id" string="Importer"/>
+                            <field name="label_origin_id" string="Country of Origin"/>
                         </group>
                     </group>
                 </page>
@@ -54,8 +54,8 @@
                 </header>
                 <field name="display_name" string="Product" readonly="1"/>
                 <field name="barcode"/>
-                <field name="label_mrp"/>
-                <field name="label_net_qty"/>
+                <field name="label_mrp" decoration-muted="not label_mrp"/>
+                <field name="label_net_qty" options="{'hide_trailing_zeros': True}" decoration-muted="not label_net_qty"/>
                 <field name="label_net_unit" string="Unit"/>
                 <field name="lst_price" string="Sales Price" readonly="1" optional="hide"/>
                 <field name="label_generic_name" optional="hide" readonly="1"/>
