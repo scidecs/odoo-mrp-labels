@@ -66,6 +66,7 @@ jobs:
           sudo apt-get install -y -qq libldap2-dev libsasl2-dev libpq-dev
           pip install -q wheel "setuptools<80"
           pip install -q -r odoo/requirements.txt
+          pip install -q websocket-client  # without it Odoo skips browser tests and still reports success
       - name: Install the module and run its tests
         env:
           PGPASSWORD: odoo
@@ -76,4 +77,16 @@ jobs:
             --stop-after-init --log-level=test --without-demo=all > odoo.log 2>&1 || true
           grep -E " (ERROR|CRITICAL) |^(FAIL|ERROR):|Error: |failed, .* error\(s\) of" odoo.log | cut -c1-400 | head -60 || true
           if grep -qE " (ERROR|CRITICAL) " odoo.log; then echo "--- end of log"; tail -80 odoo.log | cut -c1-400; exit 1; fi
+          if grep -qE "scidecs_mrp_labels.*skipped|websocket-client module is not installed" odoo.log; then echo "ERROR: a test was skipped"; exit 1; fi
           grep -qE "0 failed, 0 error\(s\) of [1-9][0-9]* tests" odoo.log
+      - name: Run the tests again with Accounting installed
+        env:
+          PGPASSWORD: odoo
+        run: |
+          python odoo/odoo-bin --addons-path=odoo/addons,addons \
+            --db_host=localhost --db_user=odoo --db_password=odoo -d ci \
+            -i account -u scidecs_mrp_labels --test-enable --test-tags /scidecs_mrp_labels \
+            --stop-after-init --log-level=test --without-demo=all > account.log 2>&1 || true
+          grep -E " (ERROR|CRITICAL) |^(FAIL|ERROR):|Error: |failed, .* error\(s\) of" account.log | cut -c1-400 | head -60 || true
+          if grep -qE " (ERROR|CRITICAL) |scidecs_mrp_labels.*skipped" account.log; then tail -80 account.log | cut -c1-400; exit 1; fi
+          grep -qE "0 failed, 0 error\(s\) of [1-9][0-9]* tests" account.log

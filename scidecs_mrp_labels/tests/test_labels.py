@@ -159,7 +159,8 @@ class TestLabels(LabelCase, TransactionCase):
 
     def test_selling_price_includes_taxes(self):
         if "account.tax" not in self.env or "taxes_id" not in self.product._fields:
-            self.skipTest("Accounting is not installed")
+            self.assertEqual(self.product._label_selling_price(self.company), 100.0, "Accounting is not installed")
+            return
         tax = self.env["account.tax"].create({"name": "GST 5 label", "amount": 5, "type_tax_use": "sale"})
         self.product.taxes_id = tax
         self.assertAlmostEqual(self.product._label_selling_price(self.company), 105.0)
@@ -352,6 +353,12 @@ class TestLabels(LabelCase, TransactionCase):
         pickings = both.browse((self._receipt() | self._receipt(other, lots=(("X", 1),))).ids)
         with self.assertRaises(UserError):
             pickings.action_print_mrp_labels()
+
+    def test_update_check_keeps_repeating(self):
+        cron = self.env.ref("scidecs_mrp_labels.cron_scidecs_usage")
+        self.assertTrue(cron.active)
+        if "numbercall" in cron._fields:  # Odoo 17 stops after this many runs
+            self.assertEqual(cron.numbercall, -1)
 
     def test_usage_counts_only(self):
         stats = self.env["mrp.label.usage"]._stats()
