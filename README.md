@@ -30,7 +30,8 @@ The PDF page is exactly the size you enter. It does not use wkhtmltopdf or any o
 From a transfer, product or batch: **Print > MRP Labels**. In the print dialog, choose *Actual size* or *100 %*, and set the
 printer's paper to the label size. **Print Test Page** on a label size prints borders to check the position.
 
-Inventory users print. Inventory administrators change label sizes.
+Inventory users print and enter batch details. Inventory administrators change label sizes. Entering the MRP on a product
+needs Odoo's own right to edit products.
 
 ## The rules behind the checks
 
@@ -84,6 +85,9 @@ contains an install ID, the Odoo address, company names and country, Odoo and ap
 record counts for this app (label sizes, products with an MRP, batches with an MRP) and an alert contact if you entered
 one. Never products, prices, barcodes, batches or company addresses.
 Turn it off on the same screen. Each administrator gets one to-do per new version, removed after the upgrade.
+
+After an install or upgrade from Apps, an administrator is asked once for an email or phone number for update alerts and
+set-up help. *Skip* sends no contact details and is not asked again.
 
 ## Tests
 
