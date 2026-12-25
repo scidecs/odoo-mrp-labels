@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mrp_label_template_form" model="ir.ui.view">
+        <field name="name">mrp.label.template.form</field>
+        <field name="model">mrp.label.template</field>
+        <field name="arch" type="xml">
+            <form string="Label Size">
+                <header>
+                    <button name="action_test_page" string="Print Test Page" type="object" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Roll 50 x 25 mm"/></h1>
+                    </div>
+                    <group>
+                        <group string="Preview">
+                            <field name="preview_product_id"/>
+                            <field name="preview" nolabel="1" colspan="2"/>
+                            <field name="preview_notes" nolabel="1" colspan="2"/>
+                        </group>
+                        <group string="Print on the Label">
+                            <field name="show_name"/>
+                            <field name="show_generic"/>
+                            <field name="show_mrp"/>
+                            <field name="show_usp"/>
+                            <field name="show_selling_price"/>
+                            <field name="show_net_qty"/>
+                            <field name="show_batch"/>
+                            <field name="show_mfg_date"/>
+                            <field name="show_pack_date"/>
+                            <field name="show_expiry"/>
+                            <field name="show_maker"/>
+                            <field name="show_origin"/>
+                            <field name="show_care"/>
+                            <field name="show_reference"/>
+                            <field name="extra_text"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Paper" name="paper">
+                            <group>
+                                <group string="Label">
+                                    <field name="paper" widget="radio"/>
+                                    <field name="printer_dpi"/>
+                                    <field name="label_width"/>
+                                    <field name="label_height"/>
+                                    <field name="padding"/>
+                                    <field name="show_border"/>
+                                </group>
+                                <group string="Position">
+                                    <field name="columns"/>
+                                    <field name="rows" invisible="paper != 'sheet'"/>
+                                    <field name="gap_h" invisible="columns &lt; 2"/>
+                                    <field name="gap_v" invisible="paper != 'sheet' or rows &lt; 2"/>
+                                    <field name="margin_left"/>
+                                    <field name="margin_top"/>
+                                    <field name="page_width" invisible="paper != 'sheet'"/>
+                                    <field name="page_height" invisible="paper != 'sheet'"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Barcode and Text" name="barcode">
+                            <group>
+                                <group string="Barcode">
+                                    <field name="barcode_type"/>
+                                    <field name="barcode_source" invisible="barcode_type == 'none'"/>
+                                    <field name="barcode_height" invisible="barcode_type == 'none'"/>
+                                    <field name="show_barcode_text" invisible="barcode_type in ('none', 'qr')"/>
+                                </group>
+                                <group string="Text">
+                                    <field name="font_size"/>
+                                    <field name="min_font_size"/>
+                                    <field name="date_format"/>
+                                    <field name="panel_area"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Company Details" name="company">
+                            <group>
+                                <group>
+                                    <field name="own_role"/>
+                                    <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                                </group>
+                                <group string="Consumer Care">
+                                    <field name="care_name" placeholder="Company name"/>
+                                    <field name="care_phone" placeholder="Company phone"/>
+                                    <field name="care_email" placeholder="Company email"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_mrp_label_template_list" model="ir.ui.view">
+        <field name="name">mrp.label.template.list</field>
+        <field name="model">mrp.label.template</field>
+        <field name="arch" type="xml">
+            <tree string="Label Sizes">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="paper"/>
+                <field name="label_width" string="Width (mm)"/>
+                <field name="label_height" string="Height (mm)"/>
+                <field name="barcode_type"/>
+                <field name="own_role"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_mrp_label_template_search" model="ir.ui.view">
+        <field name="name">mrp.label.template.search</field>
+        <field name="model">mrp.label.template</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter string="Rolls" name="roll" domain="[('paper', '=', 'roll')]"/>
+                <filter string="Sheets" name="sheet" domain="[('paper', '=', 'sheet')]"/>
+                <separator/>
+                <filter string="Archived" name="archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mrp_label_template" model="ir.actions.act_window">
+        <field name="name">Label Sizes</field>
+        <field name="res_model">mrp.label.template</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a label size</p>
+            <p>Measure one label with a ruler, enter its width and height, and choose what to print on it.
+                The first size in the list is the one proposed when printing.</p>
+        </field>
+    </record>
+</odoo>
